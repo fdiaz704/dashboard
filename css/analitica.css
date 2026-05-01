@@ -1,0 +1,117 @@
+/* ============================================================
+   analitica.css — Módulo de Analítica Avanzada
+   Estilos consistentes con el sistema de diseño del dashboard
+   ============================================================ */
+
+/* Sub-navegación pills del módulo de analítica */
+#analitica-pills .nav-link {
+    color: #6b7280;
+    font-weight: 500;
+    border-radius: 6px;
+    padding: 8px 18px;
+    transition: all 0.2s;
+}
+
+#analitica-pills .nav-link:hover {
+    background-color: #fff2f2;
+    color: #800000;
+}
+
+#analitica-pills .nav-link.active {
+    background-color: #800000;
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Estado vacío / placeholder de los gráficos */
+.analytics-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+    background: linear-gradient(135deg, #f8fafc 0%, #fff2f2 100%);
+    border-radius: 12px;
+    border: 2px dashed #fca5a5;
+    color: #f4a0a0;
+}
+
+.analytics-placeholder i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.6;
+}
+
+.analytics-placeholder p {
+    font-size: 0.95rem;
+    color: #6b7280;
+    margin: 0;
+}
+
+/* Cards de KPI para la vista de Resumen */
+.analytics-kpi-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.analytics-kpi-card:hover {
+    box-shadow: 0 4px 20px rgba(128, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.analytics-kpi-card .kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #800000;
+    line-height: 1;
+}
+
+.analytics-kpi-card .kpi-label {
+    font-size: 0.8rem;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 0.4rem;
+}
+
+.analytics-kpi-card .kpi-trend {
+    font-size: 0.82rem;
+    margin-top: 0.5rem;
+}
+
+.analytics-kpi-card .kpi-trend.up   { color: #059669; }
+.analytics-kpi-card .kpi-trend.down { color: #dc2626; }
+
+/* Contenedor de gráfico Plotly */
+.plotly-chart-container {
+    width: 100%;
+    min-height: 340px;
+    position: relative;
+}
+
+/* Spinner de carga de gráfico */
+.chart-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.8);
+    border-radius: 8px;
+    z-index: 10;
+}
+
+/* Badge de "Próximamente" para las vistas en construcción */
+.badge-wip {
+    font-size: 0.7rem;
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    border-radius: 4px;
+    padding: 2px 8px;
+    vertical-align: middle;
+    margin-left: 6px;
+}

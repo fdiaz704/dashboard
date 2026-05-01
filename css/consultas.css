@@ -1,0 +1,326 @@
+/* =========================================================
+   css/consultas.css
+   Estilos del módulo de Consultas — Dashboard BiciEspai
+   ========================================================= */
+
+/* ── Variables ─────────────────────────────────────────── */
+:root {
+    --cq-accent:        #800000;
+    --cq-accent-soft:   rgba(128, 0, 0, 0.12);
+    --cq-surface:       #ffffff;
+    --cq-border:        #e5e7eb;
+    --cq-text-muted:    #9ca3af;
+    --cq-skeleton-bg:   #e9ecef;
+    --cq-skeleton-shine:#f8f9fa;
+    --cq-card-shadow:   0 2px 8px rgba(0,0,0,.08);
+    --cq-radius:        10px;
+}
+[data-bs-theme="dark"] {
+    --cq-accent-soft:   rgba(192, 0, 0, 0.15);
+    --cq-surface:       var(--bs-body-bg);
+    --cq-border:        var(--bs-border-color);
+    --cq-text-muted:    #6b7280;
+    --cq-skeleton-bg:   #2d3748;
+    --cq-skeleton-shine:#374151;
+}
+
+/* ── Filter Bar ─────────────────────────────────────────── */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    align-items: flex-end;
+    padding: 1rem 1.25rem;
+    background: var(--cq-surface);
+    border-bottom: 1px solid var(--cq-border);
+    border-radius: var(--cq-radius) var(--cq-radius) 0 0;
+}
+.filter-bar .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    min-width: 160px;
+    flex: 1 1 160px;
+}
+.filter-bar label.filter-label {
+    font-size: 0.73rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--cq-text-muted);
+    margin-bottom: 0;
+}
+.filter-bar .filter-actions {
+    display: flex;
+    gap: .5rem;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+
+/* ── View Toggle ─────────────────────────────────────────── */
+.view-toggle .btn {
+    border-radius: 6px;
+    border: 1px solid var(--cq-border);
+    color: var(--cq-text-muted);
+    background: transparent;
+    transition: all .2s ease;
+}
+.view-toggle .btn.active,
+.view-toggle .btn:focus {
+    background: var(--cq-accent);
+    border-color: var(--cq-accent);
+    color: #fff;
+    box-shadow: 0 0 0 3px var(--cq-accent-soft);
+}
+
+/* ── Skeleton Loader ─────────────────────────────────────── */
+@keyframes shimmer {
+    0%   { background-position: -700px 0; }
+    100% { background-position: 700px 0; }
+}
+.dt-skeleton {
+    padding: 1rem 0;
+}
+.skeleton-row {
+    display: flex;
+    gap: .75rem;
+    margin-bottom: .6rem;
+    align-items: center;
+    padding: 0 .5rem;
+}
+.skeleton-cell {
+    height: 14px;
+    border-radius: 6px;
+    background: linear-gradient(
+        90deg,
+        var(--cq-skeleton-bg) 25%,
+        var(--cq-skeleton-shine) 50%,
+        var(--cq-skeleton-bg) 75%
+    );
+    background-size: 700px 100%;
+    animation: shimmer 1.4s infinite linear;
+    flex: 1;
+}
+.skeleton-cell.w-xs { flex: 0 0 60px; }
+.skeleton-cell.w-sm { flex: 0 0 100px; }
+.skeleton-cell.w-md { flex: 0 0 160px; }
+.skeleton-cell.w-lg { flex: 0 0 220px; }
+
+/* ── Cards Grid (dual view) ─────────────────────────────── */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    padding: 1rem 0;
+}
+.transaction-card {
+    background: var(--cq-surface);
+    border: 1px solid var(--cq-border);
+    border-radius: var(--cq-radius);
+    box-shadow: var(--cq-card-shadow);
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    transition: transform .2s ease, box-shadow .2s ease;
+    position: relative;
+    overflow: hidden;
+}
+.transaction-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--cq-accent), #7c3aed);
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+.transaction-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,.13);
+}
+.transaction-card:hover::before {
+    opacity: 1;
+}
+.tc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .25rem;
+}
+.tc-title {
+    font-weight: 700;
+    font-size: .92rem;
+    color: var(--bs-heading-color, #111827);
+    truncate: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 70%;
+}
+.tc-badge { font-size: .7rem; }
+.tc-row {
+    display: flex;
+    gap: .4rem;
+    align-items: center;
+    font-size: .82rem;
+    color: var(--bs-secondary-color, #6b7280);
+}
+.tc-row i { width: 14px; text-align: center; opacity: .65; }
+.tc-row strong { color: var(--bs-body-color); font-weight: 600; }
+
+/* ── DataTables overrides ───────────────────────────────── */
+
+/* Celda N/A (no aplica según tipo_evento) */
+.cell-na {
+    color: var(--cq-text-muted) !important;
+    font-style: italic;
+    font-size: .82rem;
+}
+
+/* Header table */
+.table-consultas thead th {
+    font-size: .78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    background: var(--cq-accent-soft);
+    color: var(--cq-accent);
+    border-bottom: 2px solid var(--cq-accent);
+    white-space: nowrap;
+}
+[data-bs-theme="dark"] .table-consultas thead th {
+    background: rgba(192,0,0,.12);
+    color: #f4a0a0;
+    border-bottom-color: #c0392b;
+}
+
+/* Indicador de ordenamiento */
+table.dataTable thead th.sorting::after,
+table.dataTable thead th.sorting_asc::after,
+table.dataTable thead th.sorting_desc::after {
+    opacity: .6;
+}
+
+/* Filtro de búsqueda global de DT — ocultar si usamos filtros propios */
+div.dt-search { display: none; }
+div.dt-length { display: none; }
+
+/* Toolbar de DT (buttons) */
+.dt-buttons {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+}
+
+/* ── Export button bar ──────────────────────────────────── */
+.export-bar {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.btn-export-excel {
+    background: #16a34a;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: .82rem;
+    padding: .35rem .75rem;
+    transition: background .2s;
+}
+.btn-export-excel:hover { background: #15803d; color: #fff; }
+.btn-export-pdf {
+    background: #dc2626;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: .82rem;
+    padding: .35rem .75rem;
+    transition: background .2s;
+}
+.btn-export-pdf:hover { background: #b91c1c; color: #fff; }
+
+/* ── Stats mini-cards (plazas) ──────────────────────────── */
+.consulta-stat-mini {
+    border-radius: var(--cq-radius);
+    padding: .9rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    border: 1px solid var(--cq-border);
+    background: var(--cq-surface);
+    box-shadow: var(--cq-card-shadow);
+}
+.consulta-stat-mini .stat-val {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+}
+.consulta-stat-mini .stat-lbl {
+    font-size: .75rem;
+    color: var(--cq-text-muted);
+    font-weight: 500;
+}
+
+/* ── Select2 dark-mode compat ───────────────────────────── */
+[data-bs-theme="dark"] .select2-container--bootstrap-5 .select2-selection {
+    background-color: var(--bs-body-bg);
+    border-color: var(--bs-border-color);
+    color: var(--bs-body-color);
+}
+[data-bs-theme="dark"] .select2-container--bootstrap-5 .select2-dropdown {
+    background-color: var(--bs-body-bg);
+    border-color: var(--bs-border-color);
+}
+[data-bs-theme="dark"] .select2-container--bootstrap-5 .select2-results__option {
+    color: var(--bs-body-color);
+}
+[data-bs-theme="dark"] .select2-container--bootstrap-5
+    .select2-results__option--highlighted {
+    background-color: var(--cq-accent);
+    color: #fff;
+}
+
+/* ── Nav-pills consultas → granate ──────────────────────── */
+#consultas-pills .nav-link {
+    color: #6b7280;
+    font-weight: 500;
+}
+#consultas-pills .nav-link.active,
+#consultas-pills .nav-link:focus {
+    background-color: #800000 !important;
+    color: #fff !important;
+}
+#consultas-pills .nav-link:hover {
+    background-color: #fff2f2;
+    color: #800000;
+}
+
+/* ── DataTables pagination → granate ───────────────────── */
+.page-item.active .page-link {
+    background-color: #800000 !important;
+    border-color: #800000 !important;
+    color: #fff !important;
+}
+.page-link {
+    color: #800000;
+}
+.page-link:hover {
+    color: #6b0f1a;
+}
+.page-link:focus {
+    box-shadow: 0 0 0 0.25rem rgba(128, 0, 0, 0.25);
+}
+
+/* ── text-primary icons en consultas → granate ─────────── */
+#tab-consultas .text-primary {
+    color: #800000 !important;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .filter-bar { flex-direction: column; }
+    .filter-bar .filter-actions { width: 100%; justify-content: flex-end; }
+    .cards-grid { grid-template-columns: 1fr; }
+}

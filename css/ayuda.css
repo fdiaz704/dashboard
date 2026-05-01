@@ -1,0 +1,112 @@
+/* Estilos para el panel de ayuda y el modal */
+.modal-ayuda-content {
+    border-radius: 12px;
+    border: none;
+}
+
+.modal-ayuda-header {
+    background: linear-gradient(135deg, #9b1c1c 0%, #6b0f1a 100%);
+    color: white;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.modal-ayuda-header .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.ayuda-section-title {
+    color: #800000;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #f3f4f6;
+    padding-bottom: 0.5rem;
+}
+
+.ayuda-section-title:first-child {
+    margin-top: 0;
+}
+
+/* Estilos personalizados para Shepherd.js */
+.shepherd-theme-arrows {
+    max-width: 400px;
+    z-index: 99999;
+}
+
+.shepherd-element {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    border: 2px solid #800000;
+}
+
+.shepherd-header {
+    background: #f8f9fa;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e9ecef;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+
+.shepherd-title {
+    color: #800000;
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.shepherd-cancel-icon {
+    color: #6c757d;
+    transition: color 0.2s;
+}
+
+.shepherd-cancel-icon:hover {
+    color: #dc3545;
+}
+
+.shepherd-text {
+    padding: 16px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #333;
+}
+
+.shepherd-footer {
+    padding: 0 16px 16px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.shepherd-button {
+    background: #e9ecef;
+    color: #495057;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.shepherd-button:hover {
+    background: #dee2e6;
+}
+
+.shepherd-button.shepherd-button-primary {
+    background: #800000;
+    color: white;
+}
+
+.shepherd-button.shepherd-button-primary:hover {
+    background: #6b0f1a;
+}
+
+.shepherd-arrow:before {
+    background: #ffffff;
+    border: 2px solid #800000;
+}

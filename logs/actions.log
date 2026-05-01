@@ -1,0 +1,52 @@
+2026-04-09 23:18:07 - OPEN - Plaza ID: 121
+2026-04-10 12:11:10 - OPEN - Plaza ID: 121 (Aparcabicis ID: 6)
+2026-04-10 12:15:23 - OPEN - Plaza ID: 121 (Aparcabicis ID: 6)
+RESPUESTA API FÍSICA: null
+2026-04-10 12:31:19 - OPEN - Plaza ID: 95 (Aparcabicis ID: 6)
+RESPUESTA API FÍSICA: null
+2026-04-10 12:33:24 - OPEN - Plaza ID: 95 (Aparcabicis ID: 6)
+RESPUESTA API FÍSICA: null
+2026-04-10 12:40:31 - OPEN - Plaza ID: 95 (Aparcabicis ID: 6)
+PAYLOAD ENVIADO: {"APIkey":"f12a6933a065acf82fb3931508a2afeb","UsrAPI":"control","IDlocker":"6","IDspace":"16"}
+RESPUESTA API FÍSICA: null
+2026-04-10 12:46:15 - OPEN - Plaza ID: 95 (Aparcabicis ID: 6)
+PAYLOAD ENVIADO: {"APIkey":"f12a6933a065acf82fb3931508a2afeb","UsrAPI":"control","IDlocker":"6","IDspace":"16"}
+RESPUESTA API FÍSICA: {"status":"ok","result":{"IDlocker":"6","IDspace":"16","Time":"2026-04-10 12:46:18","action":"Puerta del locker ID 6 y espacio n16  abierta desde Web de control"}}
+2026-04-10 12:46:23 - OPEN - Plaza ID: 95 (Aparcabicis ID: 6)
+PAYLOAD ENVIADO: {"APIkey":"f12a6933a065acf82fb3931508a2afeb","UsrAPI":"control","IDlocker":"6","IDspace":"16"}
+RESPUESTA API FÍSICA: {"status":"ok","result":{"IDlocker":"6","IDspace":"16","Time":"2026-04-10 12:46:25","action":"Puerta del locker ID 6 y espacio n16  abierta desde Web de control"}}
+2026-04-10 12:48:30 - OPEN - Plaza ID: 95 (Aparcabicis ID: 6)
+PAYLOAD ENVIADO: {"APIkey":"f12a6933a065acf82fb3931508a2afeb","UsrAPI":"control","IDlocker":"6","IDspace":"16"}
+RESPUESTA API FÍSICA: {"status":"ok","result":{"IDlocker":"6","IDspace":"16","Time":"2026-04-10 12:48:32","action":"Puerta del locker ID 6 y espacio n16  abierta desde Web de control"}}
+2026-04-10 12:48:38 - OPEN - Plaza ID: 95 (Aparcabicis ID: 6)
+PAYLOAD ENVIADO: {"APIkey":"f12a6933a065acf82fb3931508a2afeb","UsrAPI":"control","IDlocker":"6","IDspace":"16"}
+RESPUESTA API FÍSICA: {"status":"ok","result":{"IDlocker":"6","IDspace":"16","Time":"2026-04-10 12:48:40","action":"Puerta del locker ID 6 y espacio n16  abierta desde Web de control"}}
+2026-04-10 13:07:44 - OPEN - Plaza ID: 95 (Aparcabicis ID: 6)
+PAYLOAD ENVIADO: {"APIkey":"f12a6933a065acf82fb3931508a2afeb","UsrAPI":"control","IDlocker":"6","IDspace":"16"}
+RESPUESTA API FÍSICA: {"status":"ok","result":{"IDlocker":"6","IDspace":"16","Time":"2026-04-10 13:07:47","action":"Puerta del locker ID 6 y espacio n16  abierta desde Web de control"}}
+2026-04-15 09:43:50 - OPEN - Plaza ID: 95 (Aparcabicis ID: 6)
+PAYLOAD ENVIADO: {"APIkey":"f12a6933a065acf82fb3931508a2afeb","UsrAPI":"control","IDlocker":"6","IDspace":"16"}
+RESPUESTA API FÍSICA: {"status":"ok","result":{"IDlocker":"6","IDspace":"16","Time":"2026-04-15 09:43:52","action":"Puerta del locker ID 6 y espacio n16  abierta desde Web de control"}}
+2026-04-17 22:24:03 - OPEN - Plaza ID: 17 (Aparcabicis ID: 2)
+PAYLOAD ENVIADO: {"APIkey":"f12a6933a065acf82fb3931508a2afeb","UsrAPI":"control","IDlocker":"2","IDspace":"1"}
+RESPUESTA API FÍSICA: <html>
+<head><title>504 Gateway Time-out</title></head>
+<body>
+<center><h1>504 Gateway Time-out</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+
+2026-04-17 22:25:30 - OPEN - Plaza ID: 92 (Aparcabicis ID: 6)
+PAYLOAD ENVIADO: {"APIkey":"f12a6933a065acf82fb3931508a2afeb","UsrAPI":"control","IDlocker":"6","IDspace":"16"}
+RESPUESTA API FÍSICA: {"status":"ok","result":{"IDlocker":"6","IDspace":"16","Time":"2026-04-17 22:25:33","action":"Puerta del locker ID 6 y espacio n16  abierta desde Web de control"}}
+2026-04-17 23:06:20 - OPEN - Plaza ID: 1 (Aparcabicis ID: 1)
+PAYLOAD ENVIADO: {"APIkey":"f12a6933a065acf82fb3931508a2afeb","UsrAPI":"control","IDlocker":"1","IDspace":"1"}
+RESPUESTA API FÍSICA: <html>
+<head><title>504 Gateway Time-out</title></head>
+<body>
+<center><h1>504 Gateway Time-out</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+
